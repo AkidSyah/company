@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweets & Treats | The Ultimate Surprise</title>
+    
+    <!-- Bootstrap 5 & Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --sweet-pink: #ff85a2;
+            --cream: #fff9f0;
+            --chocolate: #5d4037;
+            --gold: #ffca3a;
+            --cookie-brown: #a67c52;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--cream);
+            color: var(--chocolate);
+        }
+
+        h1, h2, h3, .navbar-brand { font-family: 'Pacifico', cursive; }
+
+        .hero {
+            background-color: var(--sweet-pink);
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41z' fill='%23ffffff' fill-opacity='0.2'/%3E%3C/svg%3E");
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+            border-bottom: 8px solid var(--gold);
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 40px;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .main-card:hover { transform: translateY(-10px); border-color: var(--sweet-pink); }
+
+        .btn-action {
+            background-color: var(--sweet-pink);
+            color: white;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-weight: 700;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-cookie { background-color: var(--cookie-brown); }
+
+        /* Selection Cards */
+        .selection-card {
+            border: 2px solid #eee;
+            border-radius: 20px;
+            padding: 10px;
+            background: white;
+            transition: 0.3s;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .selection-card img {
+            width: 100%;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 5px;
+        }
+
+        .selection-check { display: none; }
+        .selection-check:checked + .selection-card {
+            border-color: var(--sweet-pink);
+            background-color: #fff0f3;
+            transform: scale(1.03);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid var(--gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge-optional {
+            font-size: 0.65rem;
+            background: #e9ecef;
+            color: #6c757d;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .modal-content { border-radius: 35px; border: none; background-color: var(--cream); }
+        .modal-header { background: var(--chocolate); color: white; border-radius: 35px 35px 0 0; }
+        .form-control { border-radius: 15px; border: 2px solid #eee; }
+
+        .price-tag { font-size: 0.8rem; color: var(--cookie-brown); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-light bg-white py-3 shadow-sm">
+        <div class="container justify-content-center">
+            <a class="navbar-brand text-danger fs-1" href="#">🍭 Sweets & Treats</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1 class="display-3">Sweets, Treats & Surprises!</h1>
+            <p class="fs-4">Whether it's a grand office gesture or a midnight snack, we've got you covered.</p>
+        </div>
+    </header>
+
+    <div class="container my-5">
+        <div class="row g-4 justify-content-center">
+            
+            <!-- OPTION 1: OFFICE POP-OUT -->
+            <div class="col-md-5">
+                <div class="main-card p-5 text-center shadow-sm">
+                    <div>
+                        <div class="display-1 mb-3">🎁</div>
+                        <h2 class="mb-2">The Office Pop-Out</h2>
+                        <p class="text-muted small">The ultimate surprise. Start with a bouquet and add chocolates or cookies to make it extra special.</p>
+                    </div>
+                    <button class="btn btn-action w-100 mt-4 shadow" data-bs-toggle="modal" data-bs-target="#officeModal">Build Surprise</button>
+                </div>
+            </div>
+
+            <!-- OPTION 2: MIDNIGHT REVEAL -->
+            <div class="col-md-5">
+                <div class="main-card p-5 text-center shadow-sm">
+                    <div>
+                        <div class="display-1 mb-3">🍪</div>
+                        <h2 class="mb-2">Midnight Reveal</h2>
+                        <p class="text-muted small">Ala-carte cookie box. Pick your favorite 4 flavors and we'll deliver them straight to your address.</p>
+                    </div>
+                    <button class="btn btn-action btn-cookie w-100 mt-4 shadow" data-bs-toggle="modal" data-bs-target="#cookieModal">Shop Cookies</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: OFFICE POP-OUT (BUILDER) -->
+    <div class="modal fade" id="officeModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Office Surprise Builder 🌹</h3>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form>
+                        <!-- STEP 1: 4 ROSES (Required) -->
+                        <div class="section-title mt-0">Step 1: Pick Your Roses <small class="text-danger">*</small></div>
+                        <div class="row g-2">
+                            <div class="col-6 col-md-3">
+                                <input type="radio" name="roses" id="r1" class="selection-check" checked>
+                                <label for="r1" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1548546738-8502ce9a3544?w=200" alt="Rose">
+                                    <small class="fw-bold d-block">Classic Red</small>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="radio" name="roses" id="r2" class="selection-check">
+                                <label for="r2" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1525310238806-3733c3c13824?w=200" alt="Rose">
+                                    <small class="fw-bold d-block">Blush Pink</small>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="radio" name="roses" id="r3" class="selection-check">
+                                <label for="r3" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1597028163459-268e0d9b56f8?w=200" alt="Rose">
+                                    <small class="fw-bold d-block">Sunny Gold</small>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="radio" name="roses" id="r4" class="selection-check">
+                                <label for="r4" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1533616688419-b7a585564566?w=200" alt="Rose">
+                                    <small class="fw-bold d-block">Pure White</small>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: 4 CHOCOLATES (Optional) -->
+                        <div class="section-title">Step 2: Add Chocolates <span class="badge-optional">OPTIONAL</span></div>
+                        <div class="row g-2">
+                            <div class="col-6 col-md-3">
+                                <input type="checkbox" id="ch1" class="selection-check">
+                                <label for="ch1" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=200" alt="Choc">
+                                    <small class="fw-bold d-block">Truffle Box</small>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="checkbox" id="ch2" class="selection-check">
+                                <label for="ch2" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1548907040-4baa42d100c9?w=200" alt="Choc">
+                                    <small class="fw-bold d-block">Milk Choc</small>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="checkbox" id="ch3" class="selection-check">
+                                <label for="ch3" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?w=200" alt="Choc">
+                                    <small class="fw-bold d-block">Dark Midnight</small>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="checkbox" id="ch4" class="selection-check">
+                                <label for="ch4" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1511381939415-e44015466834?w=200" alt="Choc">
+                                    <small class="fw-bold d-block">Hazelnut Mix</small>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- STEP 3: 4 COOKIES (Optional) -->
+                        <div class="section-title">Step 3: Add Cookies <span class="badge-optional">OPTIONAL</span></div>
+                        <div class="row g-2">
+                            <div class="col-6 col-md-3">
+                                <input type="checkbox" id="co1" class="selection-check">
+                                <label for="co1" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=200" alt="Cookie">
+                                    <small class="fw-bold d-block">Choc Chip</small>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="checkbox" id="co2" class="selection-check">
+                                <label for="co2" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1618923850107-d1a234d7a73a?w=200" alt="Cookie">
+                                    <small class="fw-bold d-block">Red Velvet</small>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="checkbox" id="co3" class="selection-check">
+                                <label for="co3" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=200" alt="Cookie">
+                                    <small class="fw-bold d-block">Double Choc</small>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="checkbox" id="co4" class="selection-check">
+                                <label for="co4" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1600431521340-491eca880813?w=200" alt="Cookie">
+                                    <small class="fw-bold d-block">Oatmeal</small>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- STEP 4: LOGISTICS -->
+                        <div class="section-title">Step 4: Delivery Details</div>
+                        <div class="row g-2">
+                            <div class="col-md-6 mb-2"><input type="text" class="form-control" placeholder="Recipient Name" required></div>
+                            <div class="col-md-6 mb-2"><input type="text" class="form-control" placeholder="Date" required></div>
+                            <div class="col-12"><textarea class="form-control" placeholder="Full Office Address (Company, Floor, Suite #)" required></textarea></div>
+                        </div>
+                        <button type="submit" class="btn btn-action w-100 mt-4 py-3 shadow">Book This Surprise ✨</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: COOKIE SHOP -->
+    <div class="modal fade" id="cookieModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="background: var(--cookie-brown);">
+                    <h3 class="modal-title">Cookie Shop 🍪</h3>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form>
+                        <div class="section-title mt-0">Choose Your 4 Flavors</div>
+                        <div class="row g-2 mb-4">
+                            <div class="col-6 col-md-3">
+                                <input type="checkbox" id="mc1" class="selection-check">
+                                <label for="mc1" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=200" alt="Cookie">
+                                    <small class="fw-bold d-block">Choc Chip</small>
+                                    <span class="price-tag">$3.50</span>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="checkbox" id="mc2" class="selection-check">
+                                <label for="mc2" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1618923850107-d1a234d7a73a?w=200" alt="Cookie">
+                                    <small class="fw-bold d-block">Red Velvet</small>
+                                    <span class="price-tag">$4.00</span>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="checkbox" id="mc3" class="selection-check">
+                                <label for="mc3" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=200" alt="Cookie">
+                                    <small class="fw-bold d-block">Double Choc</small>
+                                    <span class="price-tag">$4.00</span>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="checkbox" id="mc4" class="selection-check">
+                                <label for="mc4" class="selection-card text-center d-block">
+                                    <img src="https://images.unsplash.com/photo-1600431521340-491eca880813?w=200" alt="Cookie">
+                                    <small class="fw-bold d-block">Oatmeal</small>
+                                    <span class="price-tag">$3.50</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="section-title">Delivery Address</div>
+                        <textarea class="form-control mb-3" placeholder="Where should we deliver your cookies?" required></textarea>
+                        
+                        <button type="submit" class="btn btn-action btn-cookie w-100 py-3 text-white shadow">Order Now 🛒</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-5 opacity-50">
+        <p>&copy; 2024 Sweets & Treats Surprises. Have a delicious day!</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
